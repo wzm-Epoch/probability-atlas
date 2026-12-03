@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .path-toolbar p { color: var(--muted); font-size: .8rem; }
 .path-switch {
@@ -10,38 +10,33 @@
   flex-shrink: 0;
   margin-left: auto;
   gap: 2px;
-  padding: 3px;
-  border: 1px solid #d4dfe3;
-  border-radius: 9px;
-  background: #edf2f4;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
 }
 .path-switch button {
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
-  color: #415d70;
+  color: var(--muted);
   font-size: .82rem;
-  font-weight: 650;
-  padding: 4px 12px;
+  font-weight: 500;
+  min-height: 32px; padding: 4px 12px;
 }
 .path-switch button[aria-pressed="true"] {
-  color: #173c59;
+  color: var(--accent-dark);
   background: #fff;
-  box-shadow: 0 1px 3px #203f5429;
+  border-color: var(--line);
 }
 
 .path-board {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #d6e2e7;
-  border-radius: 17px;
-  background-color: #f3f7f8;
-  background-image:
-    linear-gradient(115deg, #f9fbfc8f, transparent 58%),
-    linear-gradient(#99b8c325 1px, transparent 1px),
-    linear-gradient(90deg, #99b8c325 1px, transparent 1px);
-  background-size: auto, 24px 24px, 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 .path-trail {
   position: absolute;
@@ -54,12 +49,12 @@
 .path-stops {
   position: relative;
   display: grid;
-  gap: 26px 16px;
+  gap: 24px 16px;
   list-style: none;
-  padding: 25px 38px 28px;
+  padding: 24px 40px 28px;
 }
 .path-board-course .path-stops { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.path-board-chapter .path-stops { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 23px 12px; padding-inline: 30px; }
+.path-board-chapter .path-stops { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 12px; padding-inline: 32px; }
 .path-stop { min-width: 0; }
 .path-board-course .path-stop:nth-child(5) { grid-area: 2 / 4; }
 .path-board-course .path-stop:nth-child(6) { grid-area: 2 / 3; }
@@ -67,28 +62,28 @@
 .path-board-course .path-stop:nth-child(8) { grid-area: 2 / 1; }
 
 .path-link {
-  --path-ring-track: #dce6eb;
-  --path-ring-fill: #3d8376;
+  --path-ring-track: #d2d9dd;
+  --path-ring-fill: #467561;
   --path-marker-fill: #ffffff;
-  --path-marker-ink: #3b566b;
+  --path-marker-ink: var(--muted);
   --path-card-bg: #ffffff;
-  --path-card-ink: #172f43;
-  --path-card-muted: #4e6577;
-  --path-card-border: #d6e1e6;
-  --path-card-hover: #7295ac;
+  --path-card-ink: var(--ink);
+  --path-card-muted: var(--muted);
+  --path-card-border: var(--line);
+  --path-card-hover: #a3b4c4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   height: 100%;
-  border-radius: 13px;
+  border-radius: 12px;
 }
 .path-link[data-state="next"] {
   --path-ring-track: #b5cedf;
-  --path-marker-fill: #245880;
+  --path-marker-fill: var(--accent);
   --path-marker-ink: #ffffff;
-  --path-card-bg: #edf5fc;
+  --path-card-bg: #eef3f7;
   --path-card-border: #81a8c5;
   --path-card-hover: #3d759e;
 }
@@ -98,28 +93,21 @@
   --path-card-border: #9ab7aa;
 }
 .path-link[data-challenge] {
-  --path-ring-track: #d9c295;
-  --path-ring-fill: #9b7539;
-  --path-marker-fill: #fff6e2;
-  --path-marker-ink: #6d4d22;
-  --path-card-bg: #22384d;
-  --path-card-ink: #ffffff;
-  --path-card-muted: #dae5ed;
-  --path-card-border: #22384d;
-  --path-card-hover: #386382;
+  --path-card-border: #a3b4c4;
+  --path-card-hover: var(--accent);
 }
 
 .path-marker {
   position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
   border-radius: 50%;
   color: var(--path-marker-ink);
   background: conic-gradient(var(--path-ring-fill) var(--path-value), var(--path-ring-track) 0);
-  box-shadow: 0 0 0 3px #f5f8fa, 0 2px 7px #2b485327;
+  outline: 2px solid var(--surface);
 }
 .path-marker::before {
   content: '';
@@ -130,7 +118,7 @@
 }
 .path-marker-value {
   position: relative;
-  font: 720 .8rem/1 ui-monospace, monospace;
+  font: 600 .8rem/1 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 .path-card {
@@ -139,39 +127,34 @@
   flex-direction: column;
   align-self: stretch;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
-  min-height: 111px;
-  padding: 11px 13px 10px;
+  min-height: 112px;
+  padding: 12px;
   border: 1px solid var(--path-card-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--path-card-bg);
   color: var(--path-card-ink);
-  box-shadow: 0 2px 4px #26374c0c;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  transition: border-color var(--feedback);
 }
 .path-link:hover .path-card {
   border-color: var(--path-card-hover);
-  box-shadow: 0 5px 13px #24394b18;
 }
 .path-link:focus-visible { outline-offset: 4px; }
 .path-card-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 7px;
-  min-height: 18px;
+  gap: 4px 8px;
+  min-height: 16px;
   color: var(--path-card-muted);
 }
 .path-card-meta small { font-size: .74rem; line-height: 1.25; }
-.path-card strong { font-size: .93rem; font-weight: 720; line-height: 1.3; overflow-wrap: anywhere; }
+.path-card strong { font-size: .93rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .path-next {
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: #d4e7f5;
-  color: #214d70;
-  font-size: .68rem;
-  font-weight: 750;
+  color: var(--accent-dark);
+  font-size: .75rem;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -179,8 +162,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 3px 5px;
-  padding-top: 6px;
+  gap: 4px 8px;
+  padding-top: 8px;
   border-top: 1px solid color-mix(in srgb, var(--path-card-muted) 17%, transparent);
   color: var(--path-card-muted);
   font-size: .76rem;
@@ -188,7 +171,7 @@
 }
 .path-card-footer b { color: var(--path-card-ink); font-family: ui-monospace, monospace; white-space: nowrap; }
 .path-card-arrow { color: var(--path-card-ink); }
-.path-map-aside { margin-top: 45px; }
+.path-map-aside { margin-top: 52px; }
 
 @media (min-width: 721px) and (max-width: 1120px) {
   .path-board-chapter .path-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -200,14 +183,14 @@
   .path-board-course .path-stops,
   .path-board-chapter .path-stops {
     grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
+    gap: 8px;
     padding: 12px;
   }
   .path-stops .path-stop:nth-child(n) { grid-area: auto; }
-  .path-link { flex-direction: row; gap: 11px; }
+  .path-link { flex-direction: row; gap: 12px; }
   .path-marker { width: 36px; height: 36px; }
   .path-marker-value { font-size: .71rem; }
-  .path-card { min-height: 82px; padding: 7px 10px; }
+  .path-card { min-height: 84px; padding: 8px 12px; }
   .path-card strong { font-size: .9rem; }
   .path-card-footer { padding-top: 4px; }
 }

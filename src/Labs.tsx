@@ -12,8 +12,6 @@ type ChartProps = {
   dark?: boolean
 }
 
-const blue = '#78a1ff'
-const peach = '#fbb994'
 const percent = (value: number) => (value * 100).toFixed(2) + '%'
 const points = 150
 
@@ -39,8 +37,8 @@ function Plot({ label, min, max, yMax, curves, bars, dark }: ChartProps) {
       const baseline = height - 29
       const tx = (x: number) => left + (x - min) / (max - min) * (right - left)
       const ty = (y: number) => baseline - y / yMax * (baseline - top)
-      const grid = dark ? '#273954' : '#e1e7e8'
-      const ink = dark ? '#8c9eb8' : '#576776'
+      const grid = dark ? '#364351' : '#e1e7e8'
+      const ink = dark ? '#b5c0ce' : '#576776'
 
       function line(x1: number, y1: number, x2: number, y2: number) {
         ctx!.beginPath()
@@ -95,13 +93,13 @@ function Plot({ label, min, max, yMax, curves, bars, dark }: ChartProps) {
         if (start >= end) continue
         const fill = ctx.createLinearGradient(0, top, 0, baseline)
         fill.addColorStop(0, curve.fill)
-        fill.addColorStop(1, dark ? '#526f9c21' : '#81a6d22b')
+        fill.addColorStop(1, '#81a6d22b')
         ctx.beginPath()
         ctx.moveTo(tx(start), baseline)
         trace(curve, start, end)
         ctx.lineTo(tx(end), baseline)
         ctx.closePath()
-        ctx.fillStyle = fill
+        ctx.fillStyle = dark ? curve.fill : fill
         ctx.fill()
       }
 
@@ -148,14 +146,14 @@ export const labInfo = [
 ] as const
 
 const heroCurves: Curve[] = [
-  { mean: -1.2, sd: 1.38, color: '#74a4ef', dashed: true },
-  { mean: 1.25, sd: 1.09, color: blue },
-  { mean: 0.1, sd: 0.86, color: peach, fill: '#eda78d89', region: [-0.76, 0.96] },
+  { mean: -1.2, sd: 1.38, color: '#8f9daa', dashed: true },
+  { mean: 1.25, sd: 1.09, color: '#708195' },
+  { mean: 0.1, sd: 0.86, color: '#98b8ee', fill: '#dfa58490', region: [-0.76, 0.96] },
 ]
 
 export function HeroPlot() {
   return <div className="hero-plot">
-    <div className="hero-plot-head"><span><i /> 分布观察</span><span>N(μ, σ²)</span></div>
+    <div className="hero-plot-head"><span>正态分布对比</span><span>N(μ, σ²)</span></div>
     <Plot label="不同均值与标准差的三条正态密度曲线，中央曲线有一段阴影" min={-4} max={4} yMax={0.51} curves={heroCurves} dark />
     <div className="hero-plot-foot"><span><i /> 正态密度</span><span><i /> 区间概率</span></div>
   </div>

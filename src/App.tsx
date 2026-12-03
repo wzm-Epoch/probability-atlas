@@ -12,7 +12,6 @@ import { formatDue, readProgress, reasons, storageKey } from './study.ts'
 import type { Progress, RecordEntry } from './study.ts'
 
 type Lesson = typeof lessons[number]
-const icons: Record<string, string> = { events: '◇', normal: '∿', joint: '⊞', moments: '∑', limits: '→', sampling: '▤', estimation: '±', testing: '≷' }
 const ids = questionEntries.map(({ id }) => id)
 const LazyFormula = lazy(() => import('./Formula.tsx'))
 const chapterHref = (id: string) => '#/chapter/' + id
@@ -24,8 +23,21 @@ const getDue = (progress: Progress, now: number) => questionEntries.filter(({ id
   return due != null && due <= now
 })
 
+const topicIcons: Record<string, ReactNode> = {
+  events: <><circle cx="9" cy="12" r="6" /><circle cx="15" cy="12" r="6" /></>,
+  normal: <path d="M3 18c5 0 5-12 9-12s4 12 9 12" />,
+  joint: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /></>,
+  moments: <><path d="M5 19h14M6 16v-3M12 16V6M18 16v-6" /></>,
+  limits: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  sampling: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 11h8M8 15h5" /></>,
+  estimation: <><path d="M4 9v6m16-6v6M4 12h16" /><circle cx="12" cy="12" r="2" /></>,
+  testing: <path d="M4 18h16m-5 0V5M4 17c4-1 4-10 8-10s4 9 8 10" />,
+}
+
 function Icon({ name }: { name: string }) {
-  return <span className={'topic-icon icon-' + name} aria-hidden="true">{icons[name]}</span>
+  return <span className="topic-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false">{topicIcons[name]}</svg>
+  </span>
 }
 
 function Formula({ tex, display }: { tex: string; display: boolean }) {
@@ -42,7 +54,7 @@ function Header({ hash }: { hash: string }) {
       main.scrollIntoView()
     }}>跳转到正文</a>
     <header className="site-header"><div className="container header-inner">
-      <a className="brand" href="#/" aria-label="概率图谱首页"><span className="brand-symbol">Σ</span><span>概率图谱<small>PROBABILITY ATLAS</small></span></a>
+      <a className="brand" href="#/" aria-label="概率图谱首页"><span className="brand-symbol">Σ</span><span>概率图谱<small>Probability Atlas</small></span></a>
       <nav aria-label="主导航">
         <a aria-current={hash === '#course' || hash.startsWith('#/chapter/') || hash.startsWith('#/lesson/') ? 'page' : undefined} href="#course">课程地图</a>
         <a aria-current={hash === '#experiments' || hash.startsWith('#/lab/') ? 'page' : undefined} href="#experiments">交互实验</a>
@@ -66,7 +78,7 @@ function Home({ progress, now }: { progress: Progress; now: number }) {
   return <main id="main" className="container home" tabIndex={-1}>
     <section className="hero" aria-labelledby="home-title">
       <div className="hero-text">
-        <h1 id="home-title">概率论与<br /><span>数理统计</span></h1>
+        <div><h1 id="home-title">概率论与<br />数理统计</h1><p className="hero-description">考研数学一专题</p></div>
         <div className="actions"><a className="button primary" href={next ? lessonHref(next.topic.id) : '#course'}>{completed && next ? '继续学习' : completed ? '重温课程' : '开始学习'} <span aria-hidden="true">→</span></a>
           <a className="button plain" href="#course">浏览课程地图 <span aria-hidden="true">↓</span></a></div>
       </div>
@@ -81,7 +93,7 @@ function Home({ progress, now }: { progress: Progress; now: number }) {
     </dl>
 
     <section id="course" className="home-section" aria-labelledby="course-heading">
-      <div className="section-heading"><div><h2 id="course-heading">课程地图</h2><p>八章串起概率基础、随机变量和统计推断。</p></div><a className="text-link" href="#/reference">跨章查公式 <span aria-hidden="true">↗</span></a></div>
+      <div className="section-heading"><div><h2 id="course-heading">课程地图</h2><p>八章串起概率基础、随机变量和统计推断</p></div><a className="text-link" href="#/reference">跨章查公式 <span aria-hidden="true">↗</span></a></div>
       <PathViews label="课程地图" layout="course" stops={chapterStops} nextId={next?.chapter.id}>
         <ol className="chapter-grid">
           {chapters.map((chapter, index) => {
@@ -103,14 +115,14 @@ function Home({ progress, now }: { progress: Progress; now: number }) {
     </section>
 
     <section id="experiments" className="home-section" aria-labelledby="experiments-heading">
-      <div className="section-heading"><div><h2 id="experiments-heading">交互实验</h2><p>改变参数，看概率、密度与拒绝域怎样变化。</p></div></div>
+      <div className="section-heading"><div><h2 id="experiments-heading">交互实验</h2><p>改变参数，看概率、密度与拒绝域怎样变化</p></div></div>
       <div className="lab-grid">{labInfo.map((lab) => <a className="lab-card" key={lab.id} href={labHref(lab.id)}>
         <Icon name={lab.icon} /><div><h3>{lab.title}</h3><p>{lab.description}</p></div><span aria-hidden="true">↗</span>
       </a>)}</div>
     </section>
 
     <section className="home-section study-banner" aria-labelledby="review-heading">
-      <div><h2 id="review-heading">错题与复习</h2><p>{due ? '有 ' + due + ' 道题可以复习。' : '错题会自动加入复习队列，订正后按间隔再次出现。'}</p></div>
+      <div><h2 id="review-heading">错题与复习</h2><p>{due ? '有 ' + due + ' 道题可以复习' : '错题会自动加入复习队列，订正后按间隔再次出现。'}</p></div>
       <a className="button outline" href="#/review">打开复习队列 <span aria-hidden="true">→</span></a>
     </section>
   </main>

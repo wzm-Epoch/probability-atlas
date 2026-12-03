@@ -105,13 +105,10 @@ function LearningPath({ label, stops, layout, nextId }: {
 
       ctx.lineCap = 'round'
       ctx.lineJoin = 'round'
-      ctx.lineWidth = 8
-      ctx.strokeStyle = '#e0e9ee'
+      ctx.lineWidth = 2
+      ctx.strokeStyle = '#9baab4'
       ctx.stroke(route)
-      ctx.lineWidth = 3
-      ctx.strokeStyle = '#88a6b8'
-      ctx.stroke(route)
-      ctx.strokeStyle = '#3c6076'
+      ctx.strokeStyle = '#667a89'
       ctx.lineWidth = 1.8
       for (const { x, y, angle } of arrows) {
         ctx.save()
